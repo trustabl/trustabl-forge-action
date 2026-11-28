@@ -4,7 +4,7 @@ description: >-
   SDKs your repo uses. No API key.
 author: trustabl
 branding:
-  icon: tool
+  icon: book-open
   color: gray-dark
 
 inputs:
