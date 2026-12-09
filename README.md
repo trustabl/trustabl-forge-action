@@ -59,7 +59,7 @@ Forge stamps every file it writes (`<!-- generated: ... -->`). If the output pat
 | `lang` | | Extra languages, comma separated (`python`, `typescript`, `go`). |
 | `output` | `<path>/.claude/skills/trustabl-pre-coding/SKILL.md` | Where to write the skill. |
 | `fail-on-no-sdk` | `true` | Fail when no supported agent SDK is found. `false` only warns. |
-| `version` | `0.1.17` | Trustabl analyzer release to run (Forge is `trustabl forge`). |
+| `version` | `0.1.18` | Trustabl analyzer release to run (Forge is `trustabl forge`). |
 
 ## Outputs
 
