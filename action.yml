@@ -29,9 +29,9 @@ inputs:
     required: false
     default: "true"
   version:
-    description: Trustabl analyzer release to run (Forge is `trustabl forge`). The default is the release this version of the action is pinned to.
+    description: Trustabl analyzer release to run (Forge is `trustabl forge`). `latest` (default) resolves the newest release at run time; set an exact tag such as v0.1.18 to pin one.
     required: false
-    default: "0.1.18"
+    default: "latest"
 
 outputs:
   skill-path:
@@ -58,6 +58,20 @@ runs:
       run: |
         set -euo pipefail
         V="${V#v}"
+        if [ -z "$V" ] || [ "$V" = latest ]; then
+          # Resolve through the /releases/latest redirect, not the REST API, so busy CI
+          # is not hit by the unauthenticated API rate limit. Never a prerelease.
+          R="https://github.com/trustabl/agent-reliability-analyzer/releases/latest"
+          L="$(curl -sSI --retry 3 --max-time 30 -o /dev/null -w '%{redirect_url}' "$R" | tr -d '\r' || true)"
+          case "$L" in
+            */releases/tag/*) V="${L##*/releases/tag/}"; V="${V#v}" ;;
+            *) echo "::error::Could not resolve the latest Trustabl release from $R (got: ${L:-no redirect}). Set the version input to an exact release, for example v0.1.18."; exit 1 ;;
+          esac
+          case "$V" in *[!0-9A-Za-z._-]*|"") echo "::error::Unexpected release tag from $R: $V"; exit 1 ;; esac
+          echo "Trustabl version: v$V (resolved from latest)"
+        else
+          echo "Trustabl version: v$V"
+        fi
         case "$RUNNER_OS" in
           Windows) OS=windows; EXT=zip; EXE=trustabl.exe ;;
           macOS)   OS=darwin;  EXT=tar.gz; EXE=trustabl ;;
