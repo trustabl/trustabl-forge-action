@@ -59,7 +59,7 @@ Forge stamps every file it writes (`<!-- generated: ... -->`). If the output pat
 | `lang` | | Extra languages, comma separated (`python`, `typescript`, `go`). |
 | `output` | `<path>/.claude/skills/trustabl-pre-coding/SKILL.md` | Where to write the skill. |
 | `fail-on-no-sdk` | `true` | Fail when no supported agent SDK is found. `false` only warns. |
-| `version` | `0.1.18` | Trustabl analyzer release to run (Forge is `trustabl forge`). |
+| `version` | `latest` | Trustabl analyzer release to run (Forge is `trustabl forge`). `latest` resolves the newest release at run time; set an exact tag such as `v0.1.18` to pin one. |
 
 ## Outputs
 
@@ -72,7 +72,17 @@ Forge stamps every file it writes (`<!-- generated: ... -->`). If the output pat
 
 ## How it installs Forge
 
-The action downloads the pinned [Trustabl analyzer](https://github.com/trustabl/agent-reliability-analyzer/releases) release and checks it against the release's `checksums.txt` before running it. A mismatch stops the job. It runs on Linux, macOS and Windows runners.
+By default (`version: latest`) the action runs the newest [Trustabl analyzer](https://github.com/trustabl/agent-reliability-analyzer/releases) release, so new releases are picked up automatically with no change to this action. `latest` is resolved at run time from the redirect at `.../releases/latest`, not the GitHub API, so it is not subject to API rate limits, and it never picks a prerelease. The resolved version is printed in the step log (`Trustabl version: v0.1.18 (resolved from latest)`). If `latest` cannot be resolved the step fails with a clear message.
+
+The download is checked against that release's `checksums.txt` before it runs. A mismatch stops the job. It runs on Linux, macOS and Windows runners.
+
+To pin the analyzer for reproducible results, set the version:
+
+```yaml
+      - uses: trustabl/trustabl-forge-action@v0.1.1
+        with:
+          version: v0.1.18
+```
 
 ## Related
 
