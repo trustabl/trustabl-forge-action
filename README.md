@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: trustabl/trustabl-forge-action@v0.1.1
+      - uses: trustabl/trustabl-forge-action@v0.2.0
         id: forge
       - if: steps.forge.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
@@ -40,7 +40,7 @@ The skill goes to `.claude/skills/trustabl-pre-coding/SKILL.md`. Set `output` to
 ### SDKs not in a manifest yet
 
 ```yaml
-      - uses: trustabl/trustabl-forge-action@v0.1.1
+      - uses: trustabl/trustabl-forge-action@v0.2.0
         with:
           policy: mcp,openai_sdk
           lang: python,typescript
@@ -79,7 +79,7 @@ The download is checked against that release's `checksums.txt` before it runs. A
 To pin the analyzer for reproducible results, set the version:
 
 ```yaml
-      - uses: trustabl/trustabl-forge-action@v0.1.1
+      - uses: trustabl/trustabl-forge-action@v0.2.0
         with:
           version: v0.1.18
 ```
